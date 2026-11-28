@@ -1,0 +1,22 @@
+# 换机器 checkout 后不能让格式变形：
+# - Windows 脚本必须 CRLF（少一个都可能跑不起来）
+# - Node 脚本保持 LF
+# - markdown / json 保持 LF
+* text=auto
+
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+*.csv  text eol=crlf
+
+*.cjs  text eol=lf
+*.mjs  text eol=lf
+*.js   text eol=lf
+*.jsx  text eol=lf
+*.ts   text eol=lf
+*.json text eol=lf
+*.md   text eol=lf
+
+*.pdf  binary
+*.png  binary
+*.jpg  binary

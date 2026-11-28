@@ -1,0 +1,68 @@
+# ============================================================
+# 这个仓库承载「规则 + 代码 + 配置」，不承载候选人个人数据。
+# 下面每一条都对应一类不该被上传的东西；新增数据文件前先想清楚。
+# ============================================================
+
+# ---- 候选人数据（姓名 / 状态 / 评级 / 备注）----
+02-sourcing/dedup-ledger.csv
+02-sourcing/dedup-ledger.backup-*.csv
+02-sourcing/dedup-ledger.bak-*.csv
+02-sourcing/*.bak-*.csv
+02-sourcing/*.backup-*.csv
+02-sourcing/screening-detail.csv
+02-sourcing/candidate-pool.md
+03-interview/*.md
+03-interview/*.pdf
+
+# 候选人 ↔ 资料文件映射（含姓名与简历路径），运行期生成，不进仓库
+_shared/recruit-board.files.json
+runtime/**/*.files.json
+
+# ---- 简历原件（PDF / 截图）----
+runtime/resumes/**
+*.pdf
+!docs/**/*.pdf
+*.png
+*.jpg
+*.jpeg
+*.webp
+!skills/recruit-board/public/**/*.png
+!skills/recruit-board/public/**/*.svg
+
+# ---- 运行时产物（聊天原文、截图、临时调试脚本）----
+runtime/tmp/**
+runtime/logs/**
+runtime/outbox/**
+runtime/reports/**
+runtime/recruit-board/**
+runtime/candidate-event.json
+runtime/*.log
+runtime/*.sh
+
+# ---- 平台登录态与凭据（换机器必须重新登录，绝不拷贝）----
+.boss-cli/
+.liepin-cli/
+*.cookie
+*.token
+.env
+.env.*
+credentials*.json
+
+# ---- 依赖与系统垃圾 ----
+node_modules/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ---- 符号链接壳（Claude Code / Codex / Qoder 的 skills 入口）----
+# Windows 上 clone 会退化成写着 "../../skills/xxx" 的坏文本文件，所以不进仓库。
+# 需要时用 skills/recruit-init/scripts/register-workspace-skills.sh 在本机重建。
+.agents/
+.claude/
+.qoder/
+
+# ---- 例外：保留空目录占位，clone 后目录结构不丢 ----
+!**/.gitkeep
+
+# git filter-branch 临时目录（重写历史时产生）
+.git-rewrite/

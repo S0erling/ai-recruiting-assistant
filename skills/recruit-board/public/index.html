@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>招聘工作台 · ai-recruiting assistant</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <div class="app board">
+    <div id="preview-toolbar" class="preview-toolbar" role="group" aria-label="开发布局预览" hidden>
+      <span class="preview-label">布局预览</span>
+      <button class="preview-mode-button" type="button" data-preview-mode="wide" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span>桌面</span></button>
+      <button class="preview-mode-button" type="button" data-preview-mode="narrow" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>窄窗口</span></button>
+    </div>
+    <div class="workbench-frame">
+      <aside id="workspace-nav" class="workspace-nav" aria-label="工作台导航">
+        <div class="workspace-brand">
+          <span class="rc-mark" aria-hidden="true"><svg viewBox="0 0 28 28" focusable="false"><circle cx="9.4" cy="11" r="4"/><path d="M2.6 22.4a6.8 6.8 0 0 1 13.6 0"/><path d="m15.8 12.6 2.6 2.6 5.4-6"/></svg></span>
+          <p class="brand-name">ai-recruiting<span>assistant</span></p>
+        </div>
+        <div class="workspace-label"><span class="workspace-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="8.6" cy="10" r="3.8"/><path d="M2 20.6a6.6 6.6 0 0 1 13.2 0"/><path d="m14.8 12 2.4 2.4 5-5.6"/></svg></span><div class="workspace-nav-copy"><p id="nav-workspace" class="workspace-nav-name">正在读取工作区</p><p class="workspace-nav-caption">招聘工作台</p></div></div>
+        <p class="workspace-nav-label">工作区</p>
+        <nav class="workspace-nav-links" aria-label="主要视图">
+          <button class="workspace-nav-item" type="button" data-nav-target="overview" aria-current="location" aria-controls="assistant"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>总览</span></button>
+          <button class="workspace-nav-item" type="button" data-nav-target="roles" aria-controls="role-browser"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>岗位与人选</span></button>
+          <button class="workspace-nav-item" type="button" data-nav-target="tasks" aria-controls="tasks"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>执行记录</span></button>
+        </nav>
+        <section class="workspace-following" aria-labelledby="workspace-following-heading">
+          <div class="workspace-following-heading"><h2 id="workspace-following-heading">关注岗位</h2><button id="workspace-choose-following" class="icon-button" type="button" aria-label="设置关注岗位" title="设置关注岗位" aria-haspopup="dialog" aria-expanded="false" aria-controls="following-picker"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8v8m-4-4h8"/></svg></button></div>
+          <div id="workspace-following" class="workspace-role-list"></div>
+          <p id="workspace-following-note" class="workspace-following-note" role="status" aria-live="polite">正在读取关注岗位…</p>
+        </section>
+        <p class="workspace-nav-bottom"><span class="local-dot" aria-hidden="true"></span>本地工作区 · 文件记录</p>
+      </aside>
+      <div class="workbench-column">
+        <header class="app-header">
+          <div class="app-title-row">
+            <span class="rc-mark" aria-hidden="true"><svg viewBox="0 0 28 28" focusable="false"><circle cx="9.4" cy="11" r="4"/><path d="M2.6 22.4a6.8 6.8 0 0 1 13.6 0"/><path d="m15.8 12.6 2.6 2.6 5.4-6"/></svg></span>
+            <p id="workspace" class="workspace">正在读取工作区</p><span class="breadcrumb-divider" aria-hidden="true">/</span><span id="breadcrumb-view" class="breadcrumb-view">总览</span>
+          </div>
+          <div class="header-actions">
+            <span id="sync" class="sync-status" role="status" aria-live="polite">正在读取</span>
+            <button id="open-command-palette" class="command-palette-trigger" type="button" aria-label="快速跳转" title="快速跳转" aria-haspopup="dialog" aria-expanded="false" aria-controls="command-palette"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><span class="command-palette-trigger-label">快速跳转</span><kbd id="command-palette-shortcut">Ctrl+K</kbd></button>
+            <button id="refresh-board" class="icon-button" type="button" aria-label="刷新" title="刷新"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 7a7 7 0 0 1 11-1l3 6M4 12l3 6a7 7 0 0 0 11-1"/></svg></button>
+            <button id="edit-layout" class="icon-button layout-edit-button" type="button" aria-label="调整布局" title="调整布局" aria-expanded="false" aria-controls="layout-editor"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 8h6"/></svg></button>
+            <button id="theme" class="icon-button theme-button" type="button" aria-label="切换深色主题" aria-pressed="false" title="切换深色主题">
+              <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+              <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 15.3A8.5 8.5 0 0 1 8.7 4 8.5 8.5 0 1 0 20 15.3Z"/></svg>
+            </button>
+          </div>
+        </header>
+        <nav id="view-tabs" class="view-tabs" aria-label="视图切换">
+          <button class="view-tab" type="button" data-nav-target="overview" aria-current="location" aria-controls="assistant"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>总览</span></button>
+          <button class="view-tab" type="button" data-nav-target="roles" aria-controls="role-browser"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>岗位与人选</span></button>
+          <button class="view-tab" type="button" data-nav-target="tasks" aria-controls="tasks"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>执行记录</span></button>
+        </nav>
+        <main id="main-content" class="workbench-main" tabindex="-1">
+          <div class="workbench-heading">
+            <div class="workbench-heading-copy"><h1 id="workbench-heading" tabindex="-1">招聘工作台</h1><p id="workbench-subtitle" class="workbench-subtitle">先看需要你关注的事</p></div>
+            <div class="workbench-search candidate-search-card">
+              <label class="sr-only" for="candidate-query">按姓名搜索人选</label>
+              <div class="candidate-search-input">
+                <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input id="candidate-query" class="search-input" type="search" placeholder="按姓名搜索人选" autocomplete="off" aria-describedby="candidate-search-hint" aria-controls="candidate-search-results">
+                <button id="clear-candidate-search" class="text-button" type="button" hidden>清空</button>
+              </div>
+              <p id="candidate-search-hint" class="muted">全部岗位、全部阶段，含历史岗位</p>
+            </div>
+          </div>
+          <div id="alerts" class="system-alert" role="status" aria-live="polite" hidden></div>
+          <div id="layout-toolbar" class="layout-toolbar">
+            <div id="layout-editor" class="layout-editor" hidden>
+              <p id="layout-help" class="layout-help">同级内拖动，或点上移／下移。把手可用 ↑↓ 调整，Enter／空格确认，Esc 取消。</p>
+              <div class="layout-editor-actions"><button id="reset-layout" class="text-button" type="button">恢复默认</button><button id="finish-layout" class="primary-button" type="button">完成</button></div>
+            </div>
+            <p id="layout-storage-note" class="layout-storage-note" role="status" aria-live="polite" hidden></p>
+          </div>
+          <p id="layout-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+    <div id="layout-root" class="board-content layout-group" data-layout-group="board">
+      <section id="assistant" class="board-group search-section layout-item" data-layout-item="assistant" aria-label="工作区总览">
+        <section class="workspace-task-status" aria-label="最近任务记录">
+          <p id="workspace-task-note" class="workspace-overview-note" role="status">正在读取任务…</p>
+          <ul id="workspace-task-list" class="workspace-task-list" aria-label="所选或最近的任务记录"></ul>
+        </section>
+        <p id="workspace-overview-status" class="workspace-overview-note" role="status" aria-live="polite">正在读取事项…</p>
+        <button id="retry-workspace-overview" class="text-button" type="button" hidden>重试读取事项</button>
+        <div id="workspace-reading-notice" class="workspace-reading-notice" hidden>
+          <p id="workspace-reading-message" role="status" aria-live="polite"></p>
+          <button id="workspace-apply-updates" class="text-button" type="button" hidden>显示更新</button>
+          <button id="workspace-return-overview" class="text-button" type="button" hidden>查看最新任务</button>
+        </div>
+        <div class="overview-columns">
+        <section id="interview-review" class="workspace-interview-review" aria-labelledby="interview-review-heading" hidden>
+          <div class="board-group-heading assistant-heading"><h2 id="interview-review-heading" tabindex="-1">面试审核</h2><span id="interview-review-count" class="count-badge" hidden></span><span class="section-extra">确认后由流程执行邀约</span><button id="interview-review-toggle" class="interview-review-toggle" type="button" aria-expanded="true" aria-controls="interview-review-body">收起</button></div>
+          <div id="interview-review-body" class="interview-review-body">
+            <div id="interview-review-tabs" class="interview-review-tabs" role="tablist" aria-label="切换面试审核视图">
+              <button type="button" role="tab" data-review-view="pending" aria-selected="true" aria-controls="interview-review-list">面试审核<span id="interview-review-tab-pending" class="interview-review-tab-count">0</span></button>
+              <button type="button" role="tab" data-review-view="done" aria-selected="false" aria-controls="interview-review-done-list">已审核<span id="interview-review-tab-done" class="interview-review-tab-count">0</span></button>
+            </div>
+            <div id="interview-review-roles" class="interview-review-roles" role="group" aria-label="按岗位筛选面试审核" hidden></div>
+            <p id="interview-review-note" class="workspace-overview-caption">已通过沟通、条件齐的候选人，等你点头才发面试邀约。</p>
+            <p id="interview-review-status" class="triage-status" role="status" aria-live="polite" hidden></p>
+            <ul id="interview-review-list" class="interview-review-list" aria-labelledby="interview-review-heading"></ul>
+            <ul id="interview-review-done-list" class="interview-review-list interview-review-list-done" aria-labelledby="interview-review-heading" hidden></ul>
+          </div>
+        </section>
+          <section class="workspace-highlights" aria-labelledby="workspace-highlights-heading">
+            <div class="board-group-heading"><h2 id="workspace-highlights-heading">近期进展</h2><span class="workspace-overview-caption">最近 7 天</span></div>
+            <p id="workspace-highlights-status" class="workspace-overview-note" hidden></p>
+            <details id="progress-coverage" class="result-history" hidden><summary id="progress-coverage-summary" class="result-history-summary">进展记录待核对</summary><ul id="progress-coverage-list" class="document-list"></ul></details>
+            <ul id="workspace-highlight-list" class="workspace-highlight-list" aria-label="近期已记录重点"></ul>
+            <div class="workspace-decision-entries">
+              <button id="workspace-show-highlights" class="text-button" type="button" aria-haspopup="dialog" aria-controls="workspace-drawer" hidden>全部近期进展</button>
+              <button id="workspace-highlight-history" class="text-button" type="button" aria-controls="tasks">执行记录</button>
+            </div>
+          </section>
+          <section class="workspace-decisions" aria-labelledby="workspace-decisions-heading">
+            <div class="board-group-heading assistant-heading"><h2 id="workspace-decisions-heading" tabindex="-1">待你关注</h2><span id="workspace-decisions-count" class="count-badge" hidden></span><span class="section-extra">跨轮持续跟进</span></div>
+            <div id="workspace-decision-filters" class="workspace-decision-filters" role="group" aria-label="总览事项分类" hidden>
+              <button type="button" data-overview-filter="open" aria-pressed="false" aria-controls="workspace-decision-list" hidden>待确认</button>
+              <button type="button" data-overview-filter="followUp" aria-pressed="false" aria-controls="workspace-decision-list" hidden>后续执行</button>
+              <button type="button" data-overview-filter="history_review" aria-pressed="false" aria-controls="workspace-decision-list" hidden>历史待核对</button>
+              <button type="button" data-overview-filter="snoozed" aria-pressed="false" aria-controls="workspace-decision-list" hidden>已暂缓</button>
+              <button type="button" data-overview-filter="all" aria-pressed="false" aria-controls="workspace-decision-list" hidden>全部事项</button>
+            </div>
+            <p id="workspace-decision-caption" class="workspace-overview-caption" hidden></p>
+            <p id="workspace-decision-empty" class="workspace-overview-note" hidden></p>
+            <p id="triage-status" class="triage-status" role="status" aria-live="polite" hidden></p>
+            <div id="triage-workbench" class="triage-workbench">
+              <div class="triage-queue-pane">
+                <div id="triage-queue-head" class="triage-queue-head" hidden><span id="triage-queue-title" class="triage-queue-title"></span><span class="triage-queue-hint">↑↓ 切人 · Shift+↓ 多选</span></div>
+                <div id="triage-batch-bar" class="triage-batch-bar" hidden></div>
+                <ul id="workspace-decision-list" class="workspace-decision-list" aria-labelledby="workspace-decisions-heading"></ul>
+              </div>
+              <aside id="triage-inspector" class="triage-inspector" aria-label="当前事项详情与拍板" hidden></aside>
+            </div>
+            <div class="workspace-decision-entries overview-list-footer">
+              <p id="workspace-decision-summary" class="workspace-overview-caption"></p>
+              <button id="workspace-all-decisions" class="text-button" type="button" aria-controls="workspace-decision-list" aria-expanded="false">全部事项</button>
+            </div>
+            <div class="workspace-secondary-entries">
+              <button id="workspace-snoozed-link" class="text-button" type="button" aria-controls="workspace-decision-list" hidden></button>
+              <button id="workspace-followup-link" class="text-button" type="button" aria-controls="workspace-decision-list" hidden></button>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section id="role-browser" class="board-group role-section layout-item" data-layout-item="roles" aria-labelledby="candidates-heading" hidden>
+        <div class="board-group-heading role-browser-heading"><h2 id="candidates-heading" tabindex="-1"><span id="role-browser-title">岗位与人选</span></h2><span class="workspace-overview-caption">姓名＋原岗位计数</span></div>
+        <p id="candidate-activity-status" class="candidate-activity-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+        <div id="candidate-reading-notice" class="workspace-reading-notice" hidden>
+          <p role="status" aria-live="polite">工作区进展有更新，当前名单保持原位。</p>
+          <button id="candidate-apply-updates" class="text-button" type="button">显示更新</button>
+        </div>
+        <section id="candidate-search-results" class="board-group-body" aria-label="人选搜索结果" hidden>
+          <p id="candidate-search-status" class="candidate-search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          <p id="candidate-search-stale" class="candidate-search-stale" hidden></p>
+          <div id="candidate-search-content">
+            <div class="candidate-table-heading" aria-hidden="true"><span>人选</span><span>岗位</span><span>阶段 / 原状态</span><span>最近进展</span><span>评级</span><span></span></div>
+            <ul id="candidate-search-list" class="candidate-list" aria-label="按姓名匹配的人选"></ul>
+            <button id="show-more-candidates" class="text-button" type="button" aria-controls="candidate-search-list" hidden>显示更多</button>
+          </div>
+        </section>
+        <div id="role-blocks" class="board-group-body layout-group" data-layout-group="roles">
+        <section id="role-scope" class="board-subsection layout-item" data-layout-item="role-scope" aria-labelledby="role-scope-heading">
+          <div class="subsection-heading"><h3 id="role-scope-heading" class="heading-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span>岗位范围</span></h3><button id="manage-roles" class="text-button manage-roles" type="button" aria-expanded="false" aria-controls="role-manager"><span>管理岗位</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button></div>
+        <div id="role-scope-tools" class="role-scope-tools">
+          <div class="role-scope-row">
+            <div id="role-scopes" class="role-tabs" role="group" aria-label="岗位范围"></div>
+            <button id="choose-following" class="text-button following-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="following-picker"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>选择关注</span></button>
+          </div>
+        </div>
+        <div class="role-range-notices">
+          <p id="role-range-message" class="scope-note" role="status" hidden></p>
+          <button id="unknown-roles-link" class="text-button" type="button" hidden></button>
+          <p id="role-all-active" class="scope-note" hidden></p>
+          <section id="unknown-roles" class="unknown-roles" aria-label="状态待确认的岗位" tabindex="-1" hidden>
+            <div class="subsection-heading"><h4>状态待确认的岗位</h4><button id="close-unknown-roles" class="text-button" type="button">收起</button></div>
+            <ul id="unknown-role-list"></ul>
+          </section>
+        </div>
+        <div class="role-entry">
+          <span class="role-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+          <div class="role-entry-content">
+            <div class="role-filter">
+              <label class="sr-only" for="role">岗位</label>
+              <select id="role" aria-describedby="role-note"><option value="">在招岗位汇总</option></select>
+              <svg class="select-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg>
+            </div>
+            <p id="role-note" class="scope-note">正在读取岗位配置</p>
+          </div>
+        </div>
+        <details id="role-search-disclosure" class="role-search-disclosure">
+          <summary class="role-search-summary" aria-expanded="false" aria-controls="role-query-field"><span class="heading-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>查找岗位</span></span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></summary>
+          <div id="role-query-field" class="role-search-field">
+            <label class="sr-only" for="role-query">搜索岗位</label>
+            <input id="role-query" class="search-input" type="search" placeholder="搜索岗位" autocomplete="off" aria-describedby="role-options-note">
+          </div>
+        </details>
+        <p id="role-query-note" class="role-query-note" role="status" aria-live="polite" hidden><span id="role-query-note-text"></span><button id="clear-role-search" class="text-button" type="button">清除筛选</button></p>
+        <p id="role-options-note" class="role-options-note" role="status" aria-live="polite" hidden></p>
+        <p id="role-preferences-note" class="role-preferences-note" role="status" hidden></p>
+        <form id="role-manager" class="role-manager" hidden>
+          <h4>调整岗位状态</h4>
+          <p class="muted">保存到本地岗位表，原文件自动备份；不修改招聘平台岗位。</p>
+          <label for="managed-role">岗位</label>
+          <select id="managed-role" required></select>
+          <label for="managed-status">状态</label>
+          <select id="managed-status" required></select>
+          <div class="control-actions"><button id="save-role" class="primary-button" type="submit">保存</button><button id="cancel-role" class="text-button" type="button">取消</button></div>
+          <p id="role-result" role="status" aria-live="polite"></p>
+        </form>
+        <section id="role-alias-manager" class="role-manager" aria-labelledby="role-alias-heading" hidden>
+          <h4 id="role-alias-heading">历史岗位归并</h4>
+          <p class="muted">将台账旧名称关联到正式岗位，沿用其状态；原台账记录保留。</p>
+          <ul id="role-alias-list" class="document-list"></ul>
+          <p id="role-alias-result" role="status" aria-live="polite"></p>
+        </section>
+        </section>
+        <div id="candidate-stages-block" class="board-subsection disclosure-block layout-item" data-layout-item="candidate-stages">
+        <details id="candidate-stages" class="panel-disclosure" open>
+          <summary class="panel-summary"><h3 class="heading-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>候选阶段 <span id="candidate-total-summary" class="panel-summary-meta">· — 条</span></span></h3><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></summary>
+          <div class="stages-content">
+            <div class="stage-toolbar"><p id="stage-scope" class="stage-scope">当前范围：正在读取</p><button id="show-all-stage-candidates" class="text-button" type="button" aria-pressed="true" aria-controls="candidate-detail">全部阶段</button></div>
+            <div id="stages" class="stage-grid" role="group" aria-label="候选人阶段，选择后展开名单"></div>
+            <div id="candidate-notes" class="candidate-notes"></div>
+            <div id="candidate-detail" class="candidate-detail" role="region" aria-labelledby="detail-title" hidden>
+              <div class="detail-heading"><h4><span id="detail-title" tabindex="-1"></span><span id="detail-count" class="muted"></span></h4><button id="collapse-stage" type="button" aria-label="收起候选人名单">收起名单</button></div>
+              <div id="candidate-status-filters" class="status-filter-row" role="group" aria-label="按台账状态筛选" hidden></div>
+              <div class="candidate-table-heading" aria-hidden="true"><span>人选</span><span>岗位</span><span>阶段 / 原状态</span><span>最近进展</span><span>评级</span><span></span></div>
+              <ul id="candidate-list" class="candidate-list" aria-label="当前范围的人选"></ul>
+              <button id="show-more-stage-candidates" class="text-button" type="button" aria-controls="candidate-list" hidden>显示更多人选</button>
+            </div>
+          </div>
+        </details>
+        </div>
+        </div>
+        <p id="filter-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+      </section>
+      <section id="tasks" class="board-group task-section layout-item" data-layout-item="tasks" aria-labelledby="tasks-heading" hidden>
+        <div class="board-group-heading task-section-heading"><h2 id="tasks-heading" tabindex="-1">任务与记录</h2><span class="workspace-overview-caption">结论、下一步与处理经过</span></div>
+        <div id="task-blocks" class="board-group-body layout-group" data-layout-group="tasks">
+        <article id="task-card" class="task-card board-subsection layout-item" data-layout-item="task-card">
+          <div class="task-heading"><h3 class="heading-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span id="task-heading">最近任务</span></h3><span id="run-state" class="status-pill">正在读取</span></div>
+          <h4 id="workflow-name" class="workflow-name" hidden></h4>
+          <p id="current-step" class="current-step">正在读取任务</p>
+          <p id="task-reason" class="task-reason" hidden></p>
+          <p id="task-recorded" class="task-recorded">最后记录 · 未知</p>
+        </article>
+        <div id="execution-records-block" class="board-subsection disclosure-block layout-item" data-layout-item="execution-records">
+        <details id="execution-records" class="panel-disclosure">
+          <summary class="panel-summary"><h3 class="heading-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>执行记录</span></h3><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></summary>
+          <div class="execution-content">
+            <div class="section-heading">
+              <h4>工作区任务</h4>
+              <div class="run-select-wrap">
+                <label class="sr-only" for="run">选择工作区任务</label>
+                <select id="run" disabled><option value="">正在读取进度</option></select>
+                <svg class="select-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+              </div>
+            </div>
+            <div class="task-controls">
+              <div class="segmented-control task-mode" role="group" aria-label="任务查看方式">
+                <button id="follow-live" type="button" aria-pressed="true">实时跟随</button>
+                <button id="pin-run" type="button" aria-pressed="false">查看历史</button>
+              </div>
+              <button id="latest-run" class="text-button" type="button" hidden>回到最新</button>
+            </div>
+            <p id="selection-note" class="selection-note" role="status" aria-live="polite" hidden></p>
+            <div class="task-freshness"><span id="task-sync">等待读取</span></div>
+            <p id="execution-reason" class="task-reason" hidden></p>
+            <div id="run-result-summary" class="run-result-summary" hidden>
+              <div class="run-result-buttons">
+                <button id="show-run-results" class="text-button result-summary-button" type="button" aria-expanded="false" aria-controls="run-results"><span>处理人选</span><span id="run-result-total">未记录</span></button>
+                <button id="show-run-decisions" class="text-button result-summary-button" type="button" aria-expanded="false" aria-controls="confirmations"><span>待回答事项</span><span id="run-result-decisions">未记录</span></button>
+              </div>
+              <p id="run-confirmation-note" class="workspace-overview-note" hidden></p>
+              <p id="result-stale-note" class="result-stale-note" hidden></p>
+            </div>
+            <section id="confirmations" class="confirmations-section historical-confirmations" aria-labelledby="decisions-heading">
+              <div class="subsection-heading"><h4 id="decisions-heading" tabindex="-1"><span id="decisions-heading-label">当时的确认记录</span></h4><span id="decisions-count" class="count-badge" hidden></span></div>
+              <p class="workspace-overview-caption">仅限此任务关联的事项，聊天决定会同步当前状态。</p>
+              <div id="decisions-scope" class="decisions-scope"></div>
+              <p id="decisions-status" class="decisions-status" role="status" aria-live="polite" tabindex="-1">正在读取本轮确认记录…</p>
+              <button id="retry-decisions" class="text-button" type="button" hidden>重试确认名单</button>
+              <div id="decisions-summary" class="decisions-summary" hidden>
+                <p id="decisions-summary-text" class="decisions-summary-text" role="status" aria-live="polite"></p>
+                <button id="view-decisions-records" class="text-button" type="button" aria-expanded="false" aria-controls="execution-records">查看记录</button>
+              </div>
+              <div id="decisions-content" hidden>
+                <ul id="decision-list" class="decision-list" aria-label="所选任务当时的确认名单"></ul>
+                <button id="show-more-decisions" class="text-button" type="button" aria-expanded="false" aria-controls="decision-list" hidden></button>
+              </div>
+              <details id="confirmation-history" class="result-history" hidden><summary>确认与处理历史</summary><ul id="confirmation-history-list" class="decision-list"></ul></details>
+            </section>
+            <p id="run-summary-state" class="workspace-overview-note"></p>
+            <p id="run-closing-summary" class="run-closing-summary" hidden></p>
+            <section id="run-highlights" class="run-highlights" aria-labelledby="run-highlights-heading" hidden>
+              <h4 id="run-highlights-heading">其他记录</h4>
+              <p id="run-highlights-status" class="workspace-overview-note" role="status" aria-live="polite"></p>
+              <button id="retry-run-highlights" class="text-button" type="button" hidden>重试本轮重点</button>
+              <button id="apply-run-highlights" class="text-button" type="button" hidden>显示更新后的本轮重点</button>
+              <ul id="run-highlight-list" class="workspace-highlight-list" aria-label="所选任务的重点记录"></ul>
+            </section>
+            <section id="run-results" class="run-results" aria-labelledby="run-results-heading" hidden>
+              <div class="results-heading"><h4 id="run-results-heading" tabindex="-1">人选处理结果</h4><button id="collapse-results" class="text-button" type="button">收起</button></div>
+              <p id="results-status" class="results-status" role="status" aria-live="polite"></p>
+              <button id="retry-results" class="text-button" type="button" hidden>重试读取</button>
+              <div id="results-content">
+                <div id="results-filters" class="results-filters" role="group" aria-label="处理记录筛选" hidden>
+                  <button type="button" data-results-filter="all" aria-pressed="true">全部</button>
+                  <button type="button" data-results-filter="decision" aria-pressed="false">需确认</button>
+                  <button type="button" data-results-filter="notice" aria-pressed="false">提醒</button>
+                </div>
+                <p class="results-caption">每人一条最新结论，展开查看处理经过与依据。</p>
+                <ul id="result-list" class="result-list" aria-label="所选任务的候选人处理记录"></ul>
+              </div>
+            </section>
+            <section id="run-activity" class="run-activity" aria-labelledby="activity-heading" hidden>
+              <div class="activity-heading"><h4 id="activity-heading">近期流水</h4><span class="muted">该任务最近 3 条记录</span></div>
+              <p id="activity-status" class="activity-status" role="status" aria-live="polite"></p>
+              <button id="retry-activity" class="text-button" type="button" hidden>重试流水</button>
+              <ul id="activity-list" class="activity-list" aria-label="最近处理记录"></ul>
+            </section>
+            <div id="progress-area" hidden>
+              <p id="task-position" class="task-overline">工作区记录</p>
+              <p id="completion-count" class="progress-caption"></p>
+              <ol id="step-track" class="step-track" aria-label="各步骤的记录状态"></ol>
+              <details id="steps-detail" class="step-disclosure">
+                <summary class="step-summary"><span id="steps-summary">查看全部步骤</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></summary>
+                <ol id="steps" class="step-list"></ol>
+              </details>
+            </div>
+          </div>
+        </details>
+        </div>
+        </div>
+      </section>
+    </div>
+    <footer class="source-footer">
+      <details id="source-details">
+        <summary class="source-summary"><span class="source-label"><span id="source-dot" class="source-dot" aria-hidden="true"></span><span id="source-status">本地文件 · 台账只读</span></span><span class="source-toggle">数据详情<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></span></summary>
+        <dl class="source-dl">
+          <div><dt>数据来源</dt><dd>本地 CSV 台账、岗位配置和任务记录</dd></div>
+          <div><dt>任务范围</dt><dd id="run-context">尚无读取记录</dd></div>
+          <div><dt>任务标识</dt><dd><code id="run-id">—</code></dd></div>
+          <div><dt>绑定会话</dt><dd><code id="run-owner">—</code></dd></div>
+          <div><dt>任务记录</dt><dd id="run-time">尚无读取记录</dd></div>
+          <div><dt>台账状态</dt><dd id="ledger-state">尚无读取记录</dd></div>
+          <div><dt>读取时间</dt><dd id="updated">尚无成功读取记录</dd></div>
+          <div><dt>事项记录</dt><dd id="workspace-overview-recorded">尚无成功读取记录</dd></div>
+        </dl>
+        <div id="source-diagnostics" class="source-diagnostics"></div>
+        <p class="source-note">候选人阶段按当前岗位范围或所选岗位统计，以姓名＋原岗位计数，原状态以台账为准。任务处理名单按本轮已写入的收据计人；岗位筛选不改变选定任务。</p>
+      </details>
+    </footer>
+        </main>
+      </div>
+    </div>
+  </div>
+  <div id="workspace-drawer-backdrop" class="workspace-drawer-backdrop" hidden></div>
+  <dialog id="workspace-drawer" class="workspace-drawer" aria-labelledby="workspace-drawer-title" aria-modal="true" tabindex="-1">
+    <header class="workspace-drawer-header">
+      <button id="workspace-drawer-back" class="text-button" type="button" hidden>返回列表</button>
+      <h2 id="workspace-drawer-title" tabindex="-1">全部事项</h2>
+      <button id="workspace-drawer-close" class="icon-button" type="button" aria-label="关闭详情" title="关闭详情"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div id="workspace-drawer-notice" class="workspace-drawer-notice" role="status" aria-live="polite" hidden></div>
+    <button id="workspace-drawer-update" class="text-button" type="button" hidden>内容有更新，显示最新</button>
+    <div id="workspace-drawer-content" class="workspace-drawer-content">
+      <section id="workspace-drawer-list-view" aria-label="事项列表">
+        <label for="workspace-drawer-filter" class="sr-only">事项状态</label>
+        <select id="workspace-drawer-filter" aria-label="事项状态"></select>
+        <p id="workspace-drawer-empty" class="workspace-overview-note" hidden></p>
+        <ul id="workspace-drawer-list" class="workspace-decision-list" aria-label="工作区全部事项"></ul>
+      </section>
+      <article id="workspace-drawer-detail" hidden></article>
+      <section id="drawer-record-host" aria-label="人选资料" hidden>
+        <div id="candidate-record" class="candidate-record" role="region" aria-label="候选资料" hidden>
+          <div id="record-content" aria-live="polite"></div>
+        </div>
+      </section>
+      <section id="following-picker" class="following-picker" hidden>
+        <p class="muted">从全部岗位中选择；关注只保存在本机，不改变招聘状态。</p>
+        <label class="sr-only" for="following-query">查找关注岗位</label>
+        <input id="following-query" class="search-input" type="search" placeholder="搜索全部岗位" autocomplete="off">
+        <ul id="following-list" class="following-list"></ul>
+        <button id="finish-following" class="primary-button" type="button">完成</button>
+      </section>
+    </div>
+    <footer id="workspace-drawer-footer" class="workspace-drawer-footer">资料与关注来自当前工作区。</footer>
+  </dialog>
+  <div id="command-palette-backdrop" class="command-palette-backdrop" hidden></div>
+  <dialog id="command-palette" class="command-palette" aria-labelledby="command-palette-title" aria-modal="true" tabindex="-1">
+    <div class="command-palette-header">
+      <h2 id="command-palette-title" class="sr-only">快速跳转</h2>
+      <label class="sr-only" for="command-palette-input">搜索事项、候选人、岗位或执行记录</label>
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input id="command-palette-input" class="command-palette-input" type="search" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="command-palette-list" placeholder="搜索事项、人选、岗位或任务…（多词用空格分隔）" autocomplete="off">
+      <button id="command-palette-close" class="icon-button" type="button" aria-label="关闭快速跳转" title="关闭"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p id="command-palette-status" class="command-palette-status" role="status" aria-live="polite"></p>
+    <ul id="command-palette-list" class="command-palette-list" role="listbox" aria-label="快速跳转结果"></ul>
+    <footer class="command-palette-footer">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>Enter</kbd> 打开</span>
+      <span><kbd>Esc</kbd> 关闭</span>
+    </footer>
+  </dialog>
+  <template id="stage-template">
+    <button class="stage-button" type="button" aria-expanded="false" aria-controls="candidate-detail">
+      <span class="stage-name"></span><span class="stage-number stage-count">—</span>
+      <svg class="stage-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+    </button>
+  </template>
+</body>
+</html>

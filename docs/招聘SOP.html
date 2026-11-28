@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>招聘系统 SOP · 操作手册</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --text:#1a1d21; --muted:#5f6672;
+    --line:#e3e6ea; --brand:#2563eb; --brand-soft:#eff4ff;
+    --good:#0f7b46; --good-bg:#eaf7f0; --bad:#b3261e; --bad-bg:#fdeeed;
+    --warn:#8a5a00; --warn-bg:#fdf5e3; --code-bg:#f2f4f7;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#14171a; --card:#1b1f24; --text:#e8eaed; --muted:#9aa3ae;
+      --line:#2b3138; --brand:#6ea8fe; --brand-soft:#1b2634;
+      --good:#5dd39e; --good-bg:#15291f; --bad:#f28b82; --bad-bg:#2e1a19;
+      --warn:#f0c46a; --warn-bg:#2b2415; --code-bg:#0f1216;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  .wrap{display:flex; max-width:1180px; margin:0 auto; gap:28px; padding:0 20px}
+  nav{
+    position:sticky; top:0; align-self:flex-start; height:100vh; overflow-y:auto;
+    padding:28px 0; width:210px; flex:0 0 210px; font-size:13.5px;
+  }
+  nav .brand{font-weight:700; font-size:15px; margin-bottom:4px; color:var(--text)}
+  nav .sub{color:var(--muted); font-size:12px; margin-bottom:16px}
+  nav a{display:block; color:var(--muted); text-decoration:none; padding:5px 10px; border-radius:6px; border-left:2px solid transparent}
+  nav a:hover{background:var(--brand-soft); color:var(--brand)}
+  nav a.sec{color:var(--text); font-weight:600; margin-top:10px}
+  main{flex:1; min-width:0; padding:28px 0 80px}
+  h1{font-size:28px; margin:0 0 6px; letter-spacing:-.4px}
+  .meta{color:var(--muted); font-size:13px; margin-bottom:8px}
+  .lead{color:var(--muted); margin:0 0 26px; padding-bottom:20px; border-bottom:1px solid var(--line)}
+  h2{font-size:20px; margin:40px 0 14px; padding-top:8px}
+  h3{font-size:16px; margin:26px 0 10px}
+  h4{font-size:14.5px; margin:20px 0 8px; color:var(--brand)}
+  p{margin:10px 0}
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:14px}
+  th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top}
+  th{background:var(--brand-soft); font-weight:600; white-space:nowrap}
+  tbody tr:nth-child(even){background:color-mix(in srgb, var(--card) 60%, var(--bg))}
+  code{background:var(--code-bg); padding:1.5px 5px; border-radius:4px; font-size:13px;
+       font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+  pre{background:var(--code-bg); border:1px solid var(--line); border-radius:8px;
+      padding:13px 15px; overflow-x:auto; margin:12px 0}
+  pre code{background:none; padding:0; font-size:13.5px; line-height:1.65}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:14px 0}
+  .tip{border-left:3px solid var(--brand); background:var(--brand-soft); padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0}
+  .warn{border-left:3px solid var(--warn); background:var(--warn-bg); padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0}
+  .bad{color:var(--bad)} .good{color:var(--good)}
+  .tag{display:inline-block; font-size:12px; padding:1px 7px; border-radius:4px; background:var(--code-bg); color:var(--muted); margin-left:6px}
+  .tag.no{background:var(--bad-bg); color:var(--bad)}
+  .tag.half{background:var(--warn-bg); color:var(--warn)}
+  .tag.ok{background:var(--good-bg); color:var(--good)}
+  ul,ol{padding-left:22px} li{margin:5px 0}
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  @media(max-width:820px){
+    nav{display:none}
+    .grid{grid-template-columns:1fr}
+    .wrap{padding:0 14px}
+  }
+  hr{border:0; border-top:1px solid var(--line); margin:34px 0}
+  .kicker{font-size:12px; letter-spacing:1.2px; color:var(--brand); font-weight:700; text-transform:uppercase; margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="brand">招聘系统 SOP</div>
+  <div class="sub">v1.0 · 2026-11-24</div>
+  <a href="#s0" class="sec">0　一分钟上手</a>
+  <a href="#s1" class="sec">1　每日开工</a>
+  <a href="#s2" class="sec">2　单人生周期</a>
+  <a href="#s3" class="sec">3　三张表与看板</a>
+  <a href="#s4" class="sec">4　没用到的功能</a>
+  <a href="#s5" class="sec">5　高效问询</a>
+  <a href="#s51">5.1　八条技巧</a>
+  <a href="#s52">5.2　场景话术</a>
+  <a href="#s53">5.3　不该说的</a>
+  <a href="#s6" class="sec">6　硬规则</a>
+  <a href="#s7" class="sec">7　故障自救</a>
+  <a href="#s8" class="sec">8　检查清单</a>
+</nav>
+
+<main>
+<h1>招聘系统 SOP</h1>
+<div class="meta">版本 v1.0 · 2026-11-24 · BOSS 直聘单通道 · 仓库管理员 / AI编导主管</div>
+<p class="lead">这份手册解决三件事：<b>每天怎么开工</b>、<b>每个人怎么走完全程</b>、<b>每句话怎么问才有信息量</b>。<br>
+工作区 <code>C:\Users\Administrator\recruiting</code>　看板 <code>http://127.0.0.1:7431/</code></p>
+
+<h2 id="s0">第 0 节　一分钟上手</h2>
+<table>
+<thead><tr><th>我想做什么</th><th>直接说这句话</th></tr></thead>
+<tbody>
+<tr><td>看进度</td><td>「打开招聘看板」</td></tr>
+<tr><td>处理今天投递</td><td>「处理今天的招聘」</td></tr>
+<tr><td>看某人进展</td><td>「XX 现在到哪一步了」</td></tr>
+<tr><td>发给某人</td><td>「发给 XX：&lt;内容&gt;」</td></tr>
+<tr><td>批量初筛</td><td>「把新的投递过一遍，合格的告诉我」</td></tr>
+<tr><td>不知道下一步</td><td>「现在该干什么」</td></tr>
+</tbody>
+</table>
+<div class="warn"><b>系统默认不会自己发消息。</b>任何对外文字必须你点头才发。这是硬规则，不是建议。</div>
+
+<h2 id="s1">第 1 节　每日开工 SOP（约 10 分钟）</h2>
+
+<h3>S1　看板先看「总览」　<span class="tag">1 分钟</span></h3>
+<p>打开看板，第一屏就是总览。按顺序看三样：</p>
+<ol>
+<li><b>跨轮待确认</b> —— 卡在要你拍板的事，不处理会一直堆</li>
+<li><b>待核对</b> —— 信息不全、判不了的人</li>
+<li><b>人选近期进展</b> —— 昨天发出去的消息谁回了</li>
+</ol>
+<p class="tip">看板不会弹新消息。它显示的是台账文件的状态，只有我更新了文件它才变。所以看完板必须接着做 S2。</p>
+
+<h3>S2　拉未读　<span class="tag">1 分钟</span></h3>
+<pre><code>boss list --unread</code></pre>
+<table>
+<thead><tr><th>情况</th><th>动作</th></tr></thead>
+<tbody>
+<tr><td>新投递（没聊过）</td><td>进 S3 初筛</td></tr>
+<tr><td>已问询的人回话</td><td>进 S4 判定</td></tr>
+<tr><td>只是打招呼、发表情</td><td>低优先，不单独回</td></tr>
+</tbody>
+</table>
+
+<h3>S3　新投递初筛　<span class="tag">3 分钟／人</span></h3>
+<p>四道闸门，<b>顺序不能换</b>（先便宜的、后贵的）：</p>
+<table>
+<thead><tr><th>闸门</th><th>怎么判</th><th>不合格动作</th></tr></thead>
+<tbody>
+<tr><td>① 学历</td><td>看 <code>boss chat</code> 摘要里的院校/学历行</td><td>不回复，记「学历不符」</td></tr>
+<tr><td>② 年限</td><td>摘要「X年」+ 经历起止</td><td>不回复，记「经验不足」</td></tr>
+<tr><td>③ 仓型/岗位</td><td>电商仓、服装仓、直播仓＝过；快递分拣、外卖、纯理货＝不过</td><td>不回复，记「仓型不符」</td></tr>
+<tr><td>④ 系统</td><td>WMS/ERP 名（聚水潭、旺店通、金蝶、管易、SAP）</td><td>不判否，转问询</td></tr>
+</tbody>
+</table>
+<p><b>四道全过 → 进 S5 发问询。任一道不过 → 只记台账，不发任何消息。</b></p>
+<p class="tip">学历永远不主动问，摘要没有院校行时才破例问一次。薪资不参与这四道闸门，期望高只记「待面谈」，不评级、不排除。</p>
+
+<h3>S4　已回话的判定　<span class="tag">3 分钟／人</span></h3>
+<p>只看一件事：<b>他答的是不是可判定的事实。</b></p>
+<table>
+<thead><tr><th>回答类型</th><th>例子</th><th>判定</th></tr></thead>
+<tbody>
+<tr><td>具体名词/数字</td><td>「聚水潭，日均 1200 单，3 个人」</td><td class="good">可直接评级</td></tr>
+<tr><td>有方向但模糊</td><td>「都用过，比较熟」</td><td>追一次（5.2 二选一法）</td></tr>
+<tr><td>答非所问</td><td>「什么时候面试？」</td><td>别顺着走，拉回问题</td></tr>
+<tr><td>提条件</td><td>「包吃住吗」「多少钱」</td><td>归待决策，等口径</td></tr>
+</tbody>
+</table>
+<p><b>判完立刻落三处</b>：台账状态、评级、备注一句为什么。不要攒着。</p>
+
+<h3>S5　发问询　<span class="tag">每人 2 个问题</span></h3>
+<p>第一个问最关键的。发送前逐项打勾：</p>
+<div class="card">
+<input type="checkbox"> 没提电话、没约通话<br>
+<input type="checkbox"> 没问学历<br>
+<input type="checkbox"> 没承诺薪资、没提岗位级别（超配的人除外，那条必须说清）
+</div>
+
+<h3>S6　收工前复盘　<span class="tag">1 分钟</span></h3>
+<ul>
+<li>今天的判定有没有写进台账</li>
+<li>明天要跟的有哪几个</li>
+<li>看板「跨轮待确认」是否清零</li>
+</ul>
+
+<h2 id="s2">第 2 节　单个人选的完整生命周期</h2>
+<pre><code>投递 → 四道闸门 → 发问询 → 等回话 → 判定 → 评级 → 推荐／排除
+                                                ↓
+                                      约面 → 面试档案 → Offer → 入职</code></pre>
+<table>
+<thead><tr><th>阶段</th><th>台账状态</th><th>谁做</th><th>产出</th></tr></thead>
+<tbody>
+<tr><td>刚收到</td><td><code>待初筛</code></td><td>我</td><td>台账一行</td></tr>
+<tr><td>四道闸门过</td><td><code>初筛通过</code></td><td>我</td><td>评级 ⭐～⭐⭐⭐</td></tr>
+<tr><td>已发首轮</td><td><code>第一轮沟通</code></td><td>我（需授权）</td><td>发送日志</td></tr>
+<tr><td>对方回首轮、已发二轮</td><td><code>第二轮沟通</code></td><td>我</td><td>发送日志</td></tr>
+<tr><td>对方回二轮、已发三轮</td><td><code>第三轮沟通</code></td><td>我</td><td>发送日志</td></tr>
+<tr><td>卡在拍板</td><td><code>待确认</code></td><td><b>你</b></td><td>看板「待确认」列</td></tr>
+<tr><td>硬规则不达标</td><td><code>已排除</code></td><td>我</td><td>备注写原因</td></tr>
+<tr><td>沟通后不合适</td><td><code>初筛不合适</code></td><td>我</td><td>备注写原因</td></tr>
+<tr><td>约面</td><td><code>发出邀约</code></td><td>我（需授权）</td><td><code>03-interview/姓名.md</code></td></tr>
+</tbody>
+</table>
+<div class="warn">状态值只能用第 6 节表里的词。自造组合值（如「已查看·待定」）会让人在看板上消失。</div>
+
+<h3>评级口径</h3>
+<table>
+<thead><tr><th>评级</th><th>含义</th><th>处理</th></tr></thead>
+<tbody>
+<tr><td>⭐⭐⭐</td><td>四条硬门槛全过 + 有量化证据 + 有可验证的系统名</td><td>优先推，可进面试</td></tr>
+<tr><td>⭐⭐</td><td>硬门槛全过，但某项证据弱（年限差一点、系统名没写、仓型偏离）</td><td>推，标注风险点</td></tr>
+<tr><td>⭐</td><td>硬门槛过但以自述为主、无可验证证据</td><td>只能靠问询补，补不上即排除</td></tr>
+<tr><td class="bad">不达标</td><td>任一硬门槛不过</td><td>不推、不回复、只记台账</td></tr>
+</tbody>
+</table>
+
+<h2 id="s3">第 3 节　三张表与看板怎么配合</h2>
+<table>
+<thead><tr><th>文件</th><th>管什么</th><th>谁写</th></tr></thead>
+<tbody>
+<tr><td><code>02-sourcing/dedup-ledger.csv</code></td><td>一人一行的<b>结论</b>（严格 9 列）</td><td>我</td></tr>
+<tr><td><code>02-sourcing/screening-detail.csv</code></td><td>逐门槛的<b>明细</b>（16 列宽表）</td><td>我</td></tr>
+<tr><td><code>03-interview/姓名.md</code></td><td>进入面试后的<b>档案</b></td><td>我</td></tr>
+<tr><td><code>runtime/recruit-board/events/</code></td><td>进展<b>事件流</b>，必须用脚本写</td><td>脚本</td></tr>
+</tbody>
+</table>
+<p><b>看板不存数据</b>，每次打开现读这些文件。改文件＝改看板。</p>
+<table>
+<thead><tr><th>视图</th><th>什么时候看</th></tr></thead>
+<tbody>
+<tr><td>总览</td><td>每天第一眼，看跨轮待确认</td></tr>
+<tr><td>岗位与人选</td><td>想知道「这个岗位现在有几个人到哪一步」</td></tr>
+<tr><td>执行记录</td><td>复盘「上周到底动了谁」</td></tr>
+</tbody>
+</table>
+
+<h2 id="s4">第 4 节　你还没用到的功能</h2>
+<p>系统装了 8 个流程，你实际用到的只有 4 个的一半。按价值排序：</p>
+
+<h3>4.1　完全没用过 <span class="tag no">2 项</span></h3>
+<h4>① market-talent-mapping 市场人才盘点</h4>
+<p><b>能干什么</b>：扫 BOSS 上同岗位<b>所有在招人才</b>（不只是投你的），盘出市场上有多少人、都在哪些公司、要多少钱、用什么系统、目标公司名单、搜索词。</p>
+<p><b>对你现在最有用的一点</b>：AI编导主管卡在「带人硬线 vs AI 工具链深度」这道互斥题上——市场上这两种人是不是真的分开的、有没有第三种人，只有盘过才知道。光看投递简历永远看不出来，因为投你的人只是市场的一个切片。</p>
+
+<h4>② interview-schedule 面试排期</h4>
+<p><b>能干什么</b>：建面试档案、生成邀约话术、写待验证点、同步台账。</p>
+<p><b>现状</b>：<span class="tag half">半可用</span> 档案和话术能做（候选人W那份就是），自动建飞书日历那步用不了，<code>lark-cli</code> 没装。</p>
+
+<h3>4.2　装了但只用了一半 <span class="tag half">4 项</span></h3>
+<h4>③ recruit-daily 每日流水线</h4>
+<p>设计上是一条链跑完：查未读 → 主动寻源 → 初筛 → 打招呼 → 补台账 → 出日报。</p>
+<p><b>现状</b>：你这两轮是<b>手工分段跑的</b>，没跑过整条链。差别在于整条链会自动出日报；而且<b>寻源那步（<code>boss search</code> / <code>boss recommend</code>）你一次都没用过</b>——一直只处理投递来的人，没主动去找过。</p>
+
+<h4>④ recruit-grill 岗位深挖</h4>
+<p>仓库管理员跑完了；AI编导主管只到一半（缺汇报对象、薪资带宽）；<b>AI实习生完全没开始</b>。不跑完的后果是 AI编导主管的初筛标准仍是半成品。</p>
+
+<h4>⑤ resume-review 简历批处理</h4>
+<p>用过：单份截图评估（这次 4 份就是这么读的）。没用过：批量导入 + 飞书邮箱自动抓简历邮件（需 <code>lark-cli</code>）。</p>
+
+<h4>⑥ recruit-board 的「拍板」功能</h4>
+<p>你只在<b>看</b>，没用过<b>写</b>。看板唯一能写的动作是拍板：点确认后决定会写回工作区文件并同步状态。也就是说「这人要不要推」这类事，你可以在网页上直接点，不用回来跟我说。</p>
+
+<h3>4.3　命令层面没用过 <span class="tag">5 个</span></h3>
+<table>
+<thead><tr><th>命令</th><th>干什么</th><th>为什么值得用</th></tr></thead>
+<tbody>
+<tr><td><code>boss search &lt;词&gt;</code></td><td>主动搜人才库</td><td>等投递是被动的，搜才是主动找人</td></tr>
+<tr><td><code>boss recommend</code></td><td>推荐列表</td><td>系统按岗位推人，池子比投递大得多</td></tr>
+<tr><td><code>boss positions</code></td><td>读所有在招岗位数据</td><td>看曝光/互动，判断 JD 写得对不对</td></tr>
+<tr><td><code>boss action remark</code></td><td>给人打备注</td><td>标记「聊过但观望」，下次不用重看</td></tr>
+<tr><td><code>boss action history</code></td><td>读历史沟通</td><td>判断这人以前来没来过</td></tr>
+</tbody>
+</table>
+
+<h3>4.4　不具备条件、开不了 <span class="tag no">3 项</span></h3>
+<table>
+<thead><tr><th>功能</th><th>缺什么</th><th>开了多什么</th></tr></thead>
+<tbody>
+<tr><td>飞书日历约面 / 邮箱抓简历</td><td><code>lark-cli</code> 未装未授权</td><td>自动建会、自动收简历邮件</td></tr>
+<tr><td>简历截图 OCR</td><td>百度 OCR 密钥未配</td><td>截图自动转文字，省人工读图</td></tr>
+<tr><td>猎聘双通道</td><td>未登录（你要求停用）</td><td>人才池翻倍</td></tr>
+</tbody>
+</table>
+
+<h3>4.5　建议的启用顺序</h3>
+<ol>
+<li><b>先补知识库</b>（29 处公司信息）—— 回复能力的卡点，不填就只能一直「我确认下再回您」</li>
+<li><b>再跑 AI编导主管市场盘点</b> —— 用数据把互斥题定下来</li>
+<li><b>然后配每日自动巡检</b> —— 让 recruit-daily 早上自动跑，你只看日报</li>
+<li><b>最后考虑飞书</b> —— 确定要走到约面阶段才值得装</li>
+</ol>
+
+<hr>
+
+<h2 id="s5">第 5 节　高效问询：怎么问才有信息量</h2>
+<div class="tip"><b>核心只有一句话：每个问题都必须能逼出一个可判定的事实。问不出事实的问题，都是社交。</b></div>
+
+<h3 id="s51">5.1　八条底层技巧</h3>
+
+<h4>技巧 1｜一问一判</h4>
+<p>一个问题只对应一个判定点，问完应能立刻勾「过／不过／待查」。</p>
+<table>
+<thead><tr><th>无效问法</th><th>有效问法</th><th>差别</th></tr></thead>
+<tbody>
+<tr><td>方便介绍下工作经历吗</td><td>您那边日均出库多少单？</td><td>前者给一段自述，后者给一个数字</td></tr>
+<tr><td>您熟悉 WMS 吗</td><td>您用 WMS 时，拣货是摘果还是播种？</td><td>前者人人答「熟悉」，后者答不出就是没用过</td></tr>
+<tr><td>您能吃苦吗</td><td>大促单量翻几倍，您那边一般怎么排班？</td><td>前者是表态，后者是事实</td></tr>
+</tbody>
+</table>
+
+<h4>技巧 2｜只问简历里没有的那块</h4>
+<p>问简历上已有的内容，等于告诉对方「你没看我的简历」。发问前先扫简历，找<b>四种空白</b>：</p>
+<table>
+<thead><tr><th>空白类型</th><th>表现</th><th>怎么问</th></tr></thead>
+<tbody>
+<tr><td>系统空白</td><td>只写「熟悉仓储系统」，没写名字</td><td>那边用的是哪套系统？</td></tr>
+<tr><td>量级空白</td><td>写「负责仓库管理」，没有单量/面积/人数</td><td>日均多少单、几个人、多大面积？</td></tr>
+<tr><td>环节空白</td><td>写「负责出入库」，没说具体干什么</td><td>收货、上架、拣货、盘点，您主要管哪几段？</td></tr>
+<tr><td>时间空白</td><td>两段经历时间对不上，或整段没填</td><td>那两段具体是哪年到哪年？</td></tr>
+</tbody>
+</table>
+
+<h4>技巧 3｜名词探测法</h4>
+<p><b>问具体名词，不问能力评价。</b>真做过的人会脱口而出内部叫法；没做过的人只能重复你的词。</p>
+<div class="grid">
+<div class="card"><b>仓库岗探针</b><br>波次、播种、摘果、PDA、库位、盘点差异、先进先出、越库、效期</div>
+<div class="card"><b>AI编导岗探针</b><br>分镜、脚本结构、跑量素材、ROI、完播率、投流、素材迭代周期</div>
+</div>
+<p class="tip">判断标准很简单：<b>他有没有说出你没提到的词。</b>全是复述你的用词，说明他在顺着你说。</p>
+
+<h4>技巧 4｜先摊门槛，让不合适的人自己退</h4>
+<pre><code>我们在招仓库管理员：大专及以上、3 年以上同岗经验、熟悉 WMS 或 ERP，电商或服装仓优先。</code></pre>
+<p>说完对方自己会判断。注意：这里说的是<b>要求</b>，不是「您学历是什么」。</p>
+
+<h4>技巧 5｜敏感问题转成事实问题</h4>
+<p>对方对「意愿类」问题永远答「可以」，你要的是事实。</p>
+<table>
+<thead><tr><th>意愿问法（必得「可以」）</th><th>事实问法（必须给信息）</th></tr></thead>
+<tbody>
+<tr><td>您能接受从一线做起吗</td><td>您现在还在 X 任职吗？如果来这边是从仓管一线做起，您怎么考虑？</td></tr>
+<tr><td>您能接受加班吗</td><td>您上一份大促期间一般几点下班？</td></tr>
+<tr><td>您稳定性怎么样</td><td>您上一份做了多久，为什么离开？</td></tr>
+</tbody>
+</table>
+
+<h4>技巧 6｜一次最多两个问题</h4>
+<p>超过两个，对方通常只答最后一个。所以第一个问最关键的（能直接否掉人的那个），第二个问补充，剩下的留到下一轮。</p>
+
+<h4>技巧 7｜含糊时用二选一，不用开放式</h4>
+<table>
+<thead><tr><th>差</th><th>好</th></tr></thead>
+<tbody>
+<tr><td>具体是怎么样呢？</td><td>您那边是整套系统在跑，还是只用来打单？</td></tr>
+<tr><td>能详细说说吗？</td><td>您是管全仓，还是只管其中一段（比如只收货）？</td></tr>
+</tbody>
+</table>
+
+<h4>技巧 8｜答不清就停，不要连追三问</h4>
+<p>同一个点连问三次，对方会开始编。<b>答不清本身就是结论</b>——记「待核」，降一级评级，往下走。</p>
+
+<h3 id="s52">5.2　场景话术库</h3>
+<p>全部遵守红线：不提电话、不问学历、不承诺薪资。可直接复制，只替换【】里的内容。</p>
+
+<div class="card">
+<b>1｜对方只发了「你好」</b>
+<pre><code>您好，感谢关注。我们在招仓库管理员：大专及以上、3 年以上同岗经验、熟悉 WMS 或 ERP，电商或服装仓优先。您之前在什么类型的仓、用的哪套系统？</code></pre>
+</div>
+
+<div class="card">
+<b>2｜对方问「还招吗 / 什么要求」</b>
+<pre><code>在招的。要求是大专及以上、3 年以上同岗经验、熟悉 WMS 或 ERP，电商或服装仓优先。您之前是在什么类型的仓？</code></pre>
+<p>答完立刻抛一个能判断的问题，别停在「在招的」。</p>
+</div>
+
+<div class="card">
+<b>3｜对方直接甩简历，一句话不说</b>
+<pre><code>简历收到了，谢谢。想确认一点：【简历里的空白点】？</code></pre>
+<p>他既然不发文字，就用一个具体问题把对话打开，不要泛泛夸。</p>
+</div>
+
+<div class="card">
+<b>4｜验证系统深度（仓库岗主力问法）</b>
+<pre><code>您那边用的是哪套系统？主要走哪几个环节——是只用来打单出库，还是库存、采购、波次都在里面跑？</code></pre>
+<p>后半句是二选一，能立刻分出「会点按钮」和「真正在用」。</p>
+</div>
+
+<div class="card">
+<b>5｜验证量级</b>
+<pre><code>您那边日均出库大概多少单？平时几个人配合，大促峰值能到多少？</code></pre>
+<p>单量 + 人数 + 峰值，三个数字能反推真实规模。</p>
+</div>
+
+<div class="card">
+<b>6｜对方是主管/经理级，岗位超配</b>
+<pre><code>想先跟您说清楚：我们这个岗位是仓库管理员，日常要自己上手收货、拣货、盘点，不是纯管理岗。您做了五年仓库经理，为什么会考虑这个位置？</code></pre>
+<p>这是唯一必须「把丑话说在前面」的场景。不问清，人来了两周就走。</p>
+</div>
+
+<div class="card">
+<b>7｜对方问薪资</b>
+<pre><code>这个岗位我们的区间是【待补】，具体会按经验定。您目前的期望大概是多少？</code></pre>
+<p>薪资不参与筛选，只记录。期望明显高于区间，记「待面谈」，不排除。</p>
+</div>
+
+<div class="card">
+<b>8｜对方问工作时间（口径未定）</b>
+<pre><code>这块我确认下准确时间再回您，不想给您说错。您之前那边是几点到几点、单休还是双休？</code></pre>
+<p>不编。把问题转回去，顺便拿到他现在的作息——这是判断稳定性的依据。同一句别连用三次。</p>
+</div>
+
+<div class="card">
+<b>9｜对方问工作时间（口径已定）</b>
+<pre><code>我们这边是【班次】，【休息安排】；大促期间会加班，加班【计算方式】。</code></pre>
+</div>
+
+<div class="card">
+<b>10｜对方要求加微信 / 换联系方式</b>
+<pre><code>您说的这几点我记下了。想先了解下您那边日均出库多少单？</code></pre>
+<p>不接这个话题，不提电话，用业务问题把话头带回。对方坚持也不换。</p>
+</div>
+
+<div class="card">
+<b>11｜对方答得含糊（「都做过」「比较熟」）</b>
+<pre><code>想确认下：您是整套流程都自己上手，还是只管其中一段？</code></pre>
+<p>二选一。答「都做过」的人，八成只有一段。</p>
+</div>
+
+<div class="card">
+<b>12｜对方问「我合适吗 / 能过吗」</b>
+<pre><code>还在看，主要是想确认【那一个关键点】。您方便说下具体情况吗？</code></pre>
+<p>不承诺、不否定，把话题拉回你要的那个事实。</p>
+</div>
+
+<div class="card">
+<b>13｜对方说「考虑一下 / 再看看」</b>
+<pre><code>好的，您慢慢考虑。有需要随时找我。</code></pre>
+<p>一句话收尾，不追问、不催。台账记 <code>观望</code>。催会把人催走。</p>
+</div>
+
+<div class="card">
+<b>14｜进入面试后确认时间（飞书没装时手动）</b>
+<pre><code>时间定在【X月X日 周X 上午/下午 X点】，地点【地址】。到的时候找【联系人】，带身份证就行。您看这个时间可以吗？</code></pre>
+<p>给确定时间让对方确认，不要问「您什么时候方便」——那样会来回三轮。</p>
+</div>
+
+<h3 id="s53">5.3　不该说的话</h3>
+<table>
+<thead><tr><th>别说</th><th>为什么</th><th>改成</th></tr></thead>
+<tbody>
+<tr><td class="bad">方便电话聊 15 分钟吗</td><td>你的红线；且多数人不接陌生电话</td><td>用文字问一个具体问题</td></tr>
+<tr><td class="bad">您学历是？</td><td>摘要里已有，问了显得没看简历</td><td>直接看摘要</td></tr>
+<tr><td class="bad">我们薪资 8-12K</td><td>口径未定，说错比不说更伤</td><td>先问对方期望，记下来</td></tr>
+<tr><td class="bad">您很合适，什么时候能来</td><td>过早承诺，改口很难</td><td>「还在看，想先确认 X」</td></tr>
+<tr><td class="bad">不好意思您不合适</td><td>批量婉拒易引投诉</td><td>不回复，只记台账</td></tr>
+<tr><td class="bad">我们这边很轻松不加班</td><td>入职后必然后悔</td><td>如实说大促会加班</td></tr>
+</tbody>
+</table>
+
+<h3>5.4　发送通道（重要）</h3>
+<div class="warn"><b>不要用命令行直接发长中文。</b><code>boss send --text "长句"</code> 经 shell 传参会被吞字——曾把「电话聊 15 分钟」发成「5 分钟」。</div>
+<pre><code># 1. 消息写成 UTF-8 文件
+# 2. 打开会话
+node tools/send-msg.mjs chat 张三
+# 3. 发送
+node tools/send-msg.mjs send runtime/outbox/&lt;日期&gt;/&lt;文件名&gt;.txt
+# 4. 回读核对（必做）
+node tools/send-msg.mjs chat 张三</code></pre>
+<p>第 4 步不能省。回读时看聊天记录里自己那条是否完整。</p>
+
+<h2 id="s6">第 6 节　硬规则（不可妥协）</h2>
+<table>
+<thead><tr><th>规则</th><th>具体</th></tr></thead>
+<tbody>
+<tr><td>不提电话</td><td>不出现「电话」「通话」「聊几分钟」</td></tr>
+<tr><td>不问学历</td><td>从摘要判；摘要缺失才问一次</td></tr>
+<tr><td>学历是硬线</td><td>不达标直接跳过，不放宽、不特批</td></tr>
+<tr><td>不达标不回复</td><td>不发婉拒、不解释、不说「下次有机会」</td></tr>
+<tr><td>薪资不筛人</td><td>只记录，不评级、不排除</td></tr>
+<tr><td>不代发</td><td>所有对外文字先确认再发</td></tr>
+<tr><td>不自动点「不合适」</td><td>只在台账标记</td></tr>
+<tr><td>台账严格 9 列</td><td>加第十列看板会整个报错停摆</td></tr>
+<tr><td>状态只能用枚举值</td><td>自造值会让人从看板上消失</td></tr>
+</tbody>
+</table>
+
+<h2 id="s7">第 7 节　故障自救</h2>
+<table>
+<thead><tr><th>症状</th><th>原因</th><th>处理</th></tr></thead>
+<tbody>
+<tr><td>打不开看板</td><td>服务没起</td><td>双击 <code>start-board.bat</code></td></tr>
+<tr><td>看板人名全部消失</td><td>台账列数变了或状态值非法</td><td>检查严格 9 列、状态在枚举内</td></tr>
+<tr><td>发出的消息少字</td><td>走了命令行直传</td><td>改用 <code>tools/send-msg.mjs</code>，回读核对</td></tr>
+<tr><td><code>boss chat</code> 打开错人</td><td>用了模糊匹配</td><td>一律加 <code>--strict</code></td></tr>
+<tr><td><code>boss jd</code> 报错</td><td>编辑页迁到 iframe，选择器变了</td><td>已知问题，不影响主流程</td></tr>
+<tr><td>浏览器要验证码</td><td>风控</td><td>停手，人工过验证</td></tr>
+</tbody>
+</table>
+
+<h2 id="s8">第 8 节　检查清单</h2>
+<h4>每次发消息前</h4>
+<div class="card">
+<input type="checkbox"> 没提电话<br>
+<input type="checkbox"> 没问学历<br>
+<input type="checkbox"> 没承诺薪资/级别<br>
+<input type="checkbox"> 问题不超过 2 个<br>
+<input type="checkbox"> 每条都能逼出一个事实<br>
+<input type="checkbox"> 没问简历上已经写了的
+</div>
+<h4>每天收工前</h4>
+<div class="card">
+<input type="checkbox"> 所有判定已写进台账<br>
+<input type="checkbox"> 状态值是枚举内的<br>
+<input type="checkbox"> 看板「跨轮待确认」已处理或已告知<br>
+<input type="checkbox"> 已排除的人一条消息都没发
+</div>
+<h4>每周</h4>
+<div class="card">
+<input type="checkbox"> 复盘：发出多少、回多少、过多少（<code>python tools/ledger-stats.py</code>）<br>
+<input type="checkbox"> 看板「执行记录」过一遍，有没有人卡住超过 5 天
+</div>
+
+<hr>
+<h3>附　文件地图</h3>
+<pre><code>recruiting/
+├── CONTEXT.md              唯一事实源，AI 进场必读
+├── AGENTS.md               路由规则
+├── skills/                 8 个流程
+├── _knowledge/             知识库（话术库、规则、故障手册）
+├── 01-jd/                  对外 JD + 对内寻源笔记
+├── 02-sourcing/            台账（9 列）+ 宽表（16 列）
+├── 03-interview/           面试档案
+├── docs/                   本手册、看板说明、jd 修复方案
+├── tools/                  send-msg.mjs、ledger-stats.py
+└── runtime/
+    ├── reports/            日报、评估、清单
+    ├── outbox/             待发消息
+    ├── logs/               发送日志
+    └── resumes/            简历截图</code></pre>
+<p style="color:var(--muted);font-size:12.5px;margin-top:30px">文本版以 <code>docs/招聘SOP.md</code> 为准，本页与之一致。</p>
+</main>
+</div>
+</body>
+</html>
